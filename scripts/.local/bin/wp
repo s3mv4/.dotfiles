@@ -1,8 +1,9 @@
 #!/bin/bash
 
-selection=$(find /home/s3m/wallpapers -type f -iname '*.png' | sort | fzf)
+selection=$(find ~/wallpapers -type f -name "*.png" | sort | fzf)
 
 [[ -z $selection ]] && exit 0
 
 pkill -x swaybg 2>/dev/null
+cp $selection ~/.wp.png
 swaybg -i "$selection" -m fill 2>/dev/null &
